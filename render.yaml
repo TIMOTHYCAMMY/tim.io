@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tim-klin
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 180
+    healthCheckPath: /
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: INVITATION_CODE
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WATERMARKS_SERVICE_URL
+        value: https://watermarks-remover-m5fu.onrender.com
+      - key: WATERMARKS_SERVER_API_KEY
+        sync: false
